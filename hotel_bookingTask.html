@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <link rel="icon" type="img/x-icon" href="images/OIP.jpg">
+        <title>Book My Hotel</title>
+
+        <style>
+            body{
+                margin: 0; 
+                background-color: rgb(13, 13, 15);  
+                background-image: url('images/OIP.jpg');                   
+            }
+
+            header{
+                background-color: blue;
+                background-image: url('images/OIP.jpg'); 
+                display: grid; 
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                min-height: 100px;
+
+     
+            }
+            .heading_main{
+                position: relative;
+                font-size:20px;
+                font-style: normal;
+                font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-weight: bold;
+                color: aliceblue;
+                margin-left: 20%;
+                top:40%;
+
+            }
+            .header_image{
+                width:100px; 
+                height:100px;
+                border-radius: 60px;
+                margin-left: 10px;
+            }
+            #booking_form {
+                max-width: 600px;          
+                margin: 20px auto;         
+                padding: 20px;
+                background: #f4f4f4;     
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+            }
+
+            #booking_form form {
+                display: grid;
+                grid-template-columns: 1fr 1fr; 
+                gap: 15px 20px;                
+            }
+            #booking_form label {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+            #booking_form input,
+            #booking_form select,
+            #booking_form button {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+            #booking_form .full-width {
+                grid-column: 1 /2;
+            }
+            #booking_form button {
+                background-image: url(images/OIP.jpg);
+                color: white;
+                font-weight: bold;
+                cursor: pointer;
+                border: none;
+                align-self: center;
+            }
+
+            #booking_form button:hover {
+                background: darkblue;
+            }
+            .small-input {
+                max-width: 120px; 
+            }
+
+
+            .address-row {
+                grid-column: 1 / span 2;
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr; 
+                gap: 15px;
+            }
+
+            
+            .radio-group,
+            .checkbox-group {
+                display: flex;
+                flex-direction: column;
+  
+                gap: 10px;       
+            }
+
+            .radio-group label,
+            .checkbox-group label {
+                display: flex;  
+                align-items: center;   
+                cursor: pointer;
+            }
+
+            .radio-group input[type="radio"],
+            .checkbox-group input[type="checkbox"] {
+                margin-right: 8px;  
+            }
+
+        </style>
+    </head>
+
+    <body>
+
+        <div id="booking_form">
+        <header>
+            <div>
+                <span class="heading_main">BookMYHotel.com</span>
+            </div>
+            <div>
+                <img class="header_image" src="images/OIP.jpg" alt="Hotel Image" >  
+            </div>
+
+        </header><br>
+
+        <div>
+            Fill the form to book your room..
+        </div><br>
+
+            <form>
+                
+                <div>
+                <label for="fname">First Name:</label>
+                <input type="text" name="fname" id="fname" placeholder="Enter your first name" required>
+                </div>
+
+                <div>
+                <label for="lname">Last Name:</label>
+                <input type="text" name="lname" id="lname" placeholder="Enter your last name" required>
+                </div>
+
+                <div>
+                <label for="email">E-mail:</label>
+                <input type="email" name="email" id="email" placeholder="ex : name@example.com" required>
+                </div>
+                <div>
+                <label for="Phone">Phone Number:</label>
+                <input type="tel" name="number"  maxlength="10" minlength="10" placeholder="10 digit Phone Number" required>
+                </div>
+
+                <div>
+                <label for="gender">Gender:</label>
+                <div class="radio-group" >
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female" required> Female</label>
+                    <label><input type="radio" name="gender" value="others" required> Others</label>
+                </div>
+
+                </div>
+
+                <div class="small-input">
+                <label for="age">Age :</label>
+                <input type="number" name="age" id="age" min="18" maxlength="3" required>
+                </div>
+
+                <div class="address-row">
+                <div>
+                <label for="address">Address :</label>
+                <input type="text" name="address" id="address" placeholder="Enter your House Name" required>
+                </div>
+
+                <div>
+                <label for="state">State :</label>
+                <input type="text" name="state" id="state" required>
+                </div>
+
+                <div>
+                <label for="pin">Pin Code :</label>
+                <input type="number" name="pin" id="pin" minlength="6" maxlength="6">
+                </div>
+
+                </div>
+
+
+                <div>
+                <label for="Room">Room Type : </label>
+                <select id="room" name="room" required>
+                    <option value="std">Standard</option>
+                    <option value="Dlx">Deluxe</option>
+                    <option value="Supdlx" selected>Super Deluxe</option>
+                    <option value="Ex">Executive</option>
+                    <option value="Sui">Suite</option>
+                </select>
+                </div>
+
+                <div >
+                <label for="guests">Number Of Guests:</label>
+                <input type="number" name="guests" id="guests" min="1" required>
+                </div>
+
+                <div class="full-width">
+                    <label  for="extra">Extra amenities/facilities needed, if any</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="iron" value="iron"> Iron Box</label>
+                    <label><input type="checkbox" name="sheets" value="sheets"> Extra Sheets</label>
+                    <label><input type="checkbox" name="cab" value="cab"> Cab</label>
+                    <label><input type="checkbox" name="pool" value="pool"> Swimming Pool</label>
+                </div>
+                </div><br>
+            
+
+                <div >
+                <label for="arrival">Date & time of Arrival :</label>
+                <input type="datetime-local" name="arrival" id="arrival" required>
+                </div>
+
+                <div >
+                <label for="depature">Date & time of Depature :</label>
+                <input type="datetime-local" name="depature" id="depature" required>
+                </div>
+
+                <div>
+                <button type="submit" >Book</button>
+                </div>
+
+            </form>
+        </div>
+
+    </body>
+</html>
